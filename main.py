@@ -14,7 +14,14 @@ LINE = (
 )
 
 
+MAX_CHARS = 199  # competition gate: the entry must be a single line of at most 199 chars.
+
+
 def main() -> None:
+    if len(LINE) > MAX_CHARS:
+        raise ValueError(
+            f"entry line is {len(LINE)} chars, over the {MAX_CHARS}-char limit"
+        )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
